@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحميل الوثائق - امتحان شهادة الدروس الابتدائية 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- Logos -->
+  <div class="logos">
+    <div class="logo-box">
+      <div class="logo-circle">📚</div>
+      <span>أريفدت</span>
+    </div>
+    <div class="logo-center">
+      <span class="flag">🇲🇦</span>
+      <p>وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
+         الأكاديمية الجهوية للتربية والتكوين<br>
+         المديرية الإقليمية تنفيس</p>
+    </div>
+    <div class="logo-box">
+      <div class="logo-circle">🏫</div>
+      <span>المديرية الإقليمية</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>تحميل الوثائق الخاصة بامتحان نيل شهادة الدروس الابتدائية</h1>
+    <span class="badge-year">دورة 2026</span>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="form-body">
+
+    <!-- Commune -->
+    <div class="field">
+      <label><span>🏘️</span> الجماعة</label>
+      <div class="select-wrap">
+        <select id="commune" onchange="loadCentres()">
+          <option value="">-- اختر الجماعة --</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Centre -->
+    <div class="field">
+      <label><span>🏫</span> مركز الامتحان</label>
+      <div class="select-wrap">
+        <select id="centre" onchange="onCentreChange()" disabled>
+          <option value="">-- اختر مركز الامتحان --</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Mot de passe -->
+    <div class="field">
+      <label><span>🔐</span> كلمة المرور</label>
+      <div class="pw-wrap">
+        <input type="password" id="password"
+               placeholder="أدخل كلمة المرور الخاصة بالمركز"
+               oninput="clearMsg()" />
+        <button class="pw-toggle" onclick="togglePw()" type="button" title="إظهار/إخفاء">👁️</button>
+      </div>
+      <div class="attempts-info" id="attempts-info"></div>
+    </div>
+
+    <!-- Message -->
+    <div id="msg" class="msg"></div>
+
+    <!-- Boutons -->
+    <button class="btn-dl" id="dlBtn" onclick="doDownload()">
+      <span>📥</span> تحميل الوثائق
+    </button>
+
+    <button class="btn-reset" onclick="resetForm()">
+      ↺ إعادة تعيين
+    </button>
+
+  </div>
+
+  <p class="footer">المديرية الإقليمية تنفيس — دورة 2026</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

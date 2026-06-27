@@ -1,0 +1,261 @@
+/* ═══════════════════════════════════════════
+   امتحان شهادة الدروس الابتدائية 2026
+   style.css
+═══════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Naskh Arabic', serif;
+  background: #eef4ee;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  direction: rtl;
+}
+
+.page {
+  width: 100%;
+  max-width: 580px;
+}
+
+/* ── Logos ── */
+.logos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-radius: 14px 14px 0 0;
+  padding: 1rem 1.2rem 0.8rem;
+  border-bottom: 2px solid #1a7a40;
+}
+
+.logo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #444;
+  text-align: center;
+  max-width: 80px;
+}
+
+.logo-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #e8f5ee;
+  border: 2px solid #1a7a40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.logo-center { text-align: center; }
+.logo-center .flag { font-size: 40px; display: block; line-height: 1; }
+.logo-center p { font-size: 11px; color: #555; line-height: 1.5; margin-top: 4px; }
+
+/* ── Hero ── */
+.hero {
+  background: #1a7a40;
+  padding: 1.6rem 1.5rem;
+  text-align: center;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.badge-year {
+  display: inline-block;
+  background: white;
+  color: #1a7a40;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 5px 28px;
+  border-radius: 20px;
+}
+
+/* ── Form ── */
+.form-body {
+  background: white;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.field label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 7px;
+}
+
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: '▾';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: #888;
+  pointer-events: none;
+}
+
+select,
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #fafafa;
+  direction: rtl;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+select:focus,
+input:focus {
+  outline: none;
+  border-color: #1a7a40;
+  box-shadow: 0 0 0 3px rgba(26, 122, 64, 0.12);
+  background: white;
+}
+
+select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: #f0f0f0;
+}
+
+/* ── Password toggle ── */
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-left: 42px; }
+
+.pw-toggle {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #888;
+  padding: 0;
+  line-height: 1;
+}
+.pw-toggle:hover { color: #1a7a40; }
+
+/* ── Tentatives ── */
+.attempts-info {
+  font-size: 12px;
+  color: #e55;
+  text-align: left;
+  min-height: 16px;
+}
+
+/* ── Messages ── */
+.msg {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  display: none;
+  font-weight: 500;
+}
+.msg.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  display: block;
+}
+.msg.success {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #86efac;
+  display: block;
+}
+
+/* ── Bouton télécharger ── */
+.btn-dl {
+  width: 100%;
+  padding: 13px;
+  background: #1a7a40;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 0.3rem;
+}
+.btn-dl:hover { background: #155f32; }
+.btn-dl:active { transform: scale(0.98); }
+.btn-dl:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Bouton réinitialiser ── */
+.btn-reset {
+  width: 100%;
+  padding: 9px;
+  background: transparent;
+  color: #888;
+  border: 1.5px solid #ddd;
+  border-radius: 9px;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-reset:hover { border-color: #1a7a40; color: #1a7a40; }
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 12px;
+  color: #999;
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  body { padding: 0; }
+  .logos { border-radius: 0; }
+  .form-body { border-radius: 0; }
+  .btn-dl, .btn-reset { padding: 14px; font-size: 15px; }
+}
